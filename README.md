@@ -247,6 +247,14 @@ X-Firebase-AppCheck: <token>
 
 Missing or invalid token → `401 Unauthorized`.
 
+### Monitor mode (temporary)
+
+```bash
+APP_CHECK_MONITOR_UNTIL=2026-12-20T00:00:00Z
+```
+
+Until this time, requests with a missing or invalid token are allowed and logged as `app_check mode=monitor result=verified|missing|invalid`, leaving the API effectively public apart from rate limits. Enforcement resumes automatically afterwards. An unset value, a value without a timezone, or an unparsable value means App Check is enforced.
+
 ---
 
 ## Cache
